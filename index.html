@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Word Ladder Duel</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Word Ladder Duel</h1>
+      <p class="subtitle">Change one letter at a time to climb from the start word to the target.</p>
+    </header>
+
+    <div class="mode-bar">
+      <button id="dailyBtn" class="mode-btn active" type="button">Daily Puzzle</button>
+      <button id="practiceBtn" class="mode-btn" type="button">Practice</button>
+      <span id="streakBadge" class="streak-badge" title="Daily streak">🔥 0</span>
+    </div>
+
+    <div id="practicePicker" class="practice-picker hidden">
+      <span>Pick a puzzle:</span>
+      <div id="puzzleButtons" class="puzzle-buttons"></div>
+    </div>
+
+    <main class="board">
+      <div class="target-row">
+        <div class="label">Target</div>
+        <div id="targetTiles" class="tile-row target"></div>
+      </div>
+
+      <div id="ladder" class="ladder"></div>
+
+      <form id="guessForm" class="guess-form" autocomplete="off">
+        <input id="guessInput" class="guess-input" type="text" maxlength="4" placeholder="TYPE A WORD" spellcheck="false" />
+        <button type="submit" class="primary-btn">Submit</button>
+      </form>
+
+      <div id="message" class="message" aria-live="polite"></div>
+
+      <div class="controls">
+        <span class="moves">Moves: <strong id="moveCount">0</strong></span>
+        <button id="hintBtn" class="ghost-btn" type="button">💡 Hint</button>
+        <button id="restartBtn" class="ghost-btn" type="button">↺ Restart</button>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span id="puzzleMeta"></span>
+    </footer>
+  </div>
+
+  <div id="winModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="confetti" id="confetti"></div>
+      <h2>Solved! 🎉</h2>
+      <p id="winStats"></p>
+      <div class="modal-actions">
+        <button id="playAgainBtn" class="primary-btn" type="button">Play Again</button>
+        <button id="closeModalBtn" class="ghost-btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
